@@ -1,0 +1,77 @@
+{
+  "name": "stock-app-backend",
+  "version": "1.0.0",
+  "description": "Aplikasi Kasir Offline (Electron + SQLite + Auto Update)",
+  "main": "main.js",
+  "author": "Admin",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/putra009-droid/aplikasi-kasir-update.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "nodemon server.js",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.stockapp.offline",
+    "productName": "Aplikasi Stock Gudang",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "putra009-droid",
+        "repo": "aplikasi-kasir-update"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/favicon.ico"
+    },
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/*/.cache",
+      "!**/*.map",
+      "!**/*.test.js",
+      "!src/**",
+      "!dist-electron/**"
+    ],
+    "extraResources": [
+      {
+        "from": "database.sqlite",
+        "to": "database.sqlite"
+      }
+    ]
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "electron-log": "^5.4.3",
+    "electron-updater": "^6.6.2",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.3.1",
+    "fs-extra": "^11.3.2",
+    "helmet": "^7.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "path": "^0.12.7",
+    "sequelize": "^6.32.1",
+    "sqlite3": "^5.1.7",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules
+dist-electron
+dist
+build
+*.exe
+*.dmg
+*.zip
+*.sqlite
+uploads
+.env
